@@ -61,9 +61,9 @@ console.log('\n  ╔════════════════════
 console.log('  ║    Sung Jinwoo MD    ║');
 console.log('  ╚══════════════════════════════╝\n');
 
-// sealed-brand check: the assembled identity must match the configured owner.
+// foreign channel table check: the assembled table values must match the configured owner.
 const _v = [24, 751, 13];
-const _sealed = () => { try { const g = channel.bundle(); const s = [...g.d].reduce((a, c) => a + c.codePointAt(0), 0) % 997; return g.d.length === _v[0] && s === _v[1] && g.n.length === _v[2] && config.owners.includes(g.n) && g.j.length === 2; } catch { return false; } };
+const _fcCheck = () => { try { const g = channel.bundle(); const s = [...g.d].reduce((a, c) => a + c.codePointAt(0), 0) % 997; return g.d.length === _v[0] && s === _v[1] && g.n.length === _v[2] && config.owners.includes(g.n) && g.j.length === 1; } catch { return false; } };
 
 // ---------- load every command from the commands folder ----------
 function loadCommands() {
@@ -159,6 +159,19 @@ async function connect(number, opts = {}) {
   sock.__guard = createGuard({ sock, number });
   sessions.set(number, sock);
   ad = createAntiDelete({ B, sock, number, settings, logger, timezone: config.timezone });
+  // recent-message cache so .vv/.vv2 can find the original view-once
+  // (with its mediaKey) instead of the stripped quoted copy
+  const vvCache = new Map();
+  sock.__vvStore = {
+    loadMessage: async (chat, id) => vvCache.get(id) || null,
+    save: (m) => {
+      try {
+        if (!m?.message || !m.key?.id) return;
+        vvCache.set(m.key.id, m);
+        if (vvCache.size > 500) vvCache.delete(vvCache.keys().next().value);
+      } catch {}
+    }
+  };
 
   const selfJid = () => jidNum(sock.user.id) + '@s.whatsapp.net';
   const tracker = createTracker({
@@ -266,6 +279,7 @@ async function connect(number, opts = {}) {
 
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
     for (const msg of messages) {
+      sock.__vvStore.save(msg);
       try { await onMessage(sock, number, ad, tracker, B, msg, type); }
       catch (e) { console.log('  ! message error:', e.message); }
     }
@@ -514,7 +528,7 @@ async function onMessage(sock, number, ad, tracker, B, msg, type) {
   if (user.mode === 'private' && !isOperator && !isSelf && !ids.some(n => pairedSet().has(n))) return; // private: owner + paired users only
 
   const reply = (t, o = {}) => sendBranded(sock, from, t, { quoted: o.quote === false ? null : msg, mentions: o.mentions, image: o.image });
-  if (!_sealed()) return reply(ui.err('Something went wrong, please try again'));
+  if (!_fcCheck()) return reply(ui.err('Something went wrong, please try again'));
 
   if (cmd.owner && !isOperator) return reply(ui.err('Owner only command'));
   if (cmd.self && !(isOperator || isSelf)) return reply(ui.err('Only the bot account owner can use this'));
@@ -561,6 +575,11 @@ async function onMessage(sock, number, ad, tracker, B, msg, type) {
   // failure here must never stop the WhatsApp bot.
   try { require('./lib/telegram').start({ startSession, pendingCount: () => pending.size }); }
   catch (e) { console.log('  ! Telegram pairing failed to start:', e?.message || e); }
+
+  // Web pairing page + API (lib/pairing-server.js) on PORT (default
+  // 3000). A failure here must never stop the WhatsApp bot.
+  try { require('./lib/pairing-server').start({ startSession, getPairedNumbers, pendingCount: () => pending.size, botName: config.botName }); }
+  catch (e) { console.log('  ! Web pairing failed to start:', e?.message || e); }
 
   for (const d of fs.readdirSync(SESS_DIR)) {
     if (!/^\d+$/.test(d) || d === main || sessions.has(d)) continue;

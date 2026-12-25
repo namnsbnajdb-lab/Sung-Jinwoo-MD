@@ -2,7 +2,7 @@ const { card, err } = require('../lib/ui');
 const http = require('../lib/http');
 const IDS = { btc: 'bitcoin', eth: 'ethereum', usdt: 'tether', bnb: 'binancecoin', sol: 'solana', xrp: 'ripple', doge: 'dogecoin', ada: 'cardano', trx: 'tron', ltc: 'litecoin', dot: 'polkadot', matic: 'matic-network', ton: 'the-open-network', shib: 'shiba-inu' };
 module.exports = {
-  name: 'crypto', alias: ['coin', 'price'], category: 'INTERNET',
+  name: 'crypto', alias: ['price'], category: 'INTERNET',
   run: async ({ text, reply, config }) => {
     const q = text.trim().toLowerCase();
     if (!q) return reply(err(`Use: ${config.prefix}crypto btc`));

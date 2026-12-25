@@ -1,0 +1,4 @@
+const { card } = require('../lib/ui');
+const L = ['Never have I ever fallen asleep in class.', 'Never have I ever eaten a whole pizza alone.', 'Never have I ever pretended to be sick to skip work or school.', 'Never have I ever sent a message to the wrong person.', 'Never have I ever stayed up all night watching videos.', 'Never have I ever forgotten a close friend\'s birthday.', 'Never have I ever sung in the shower like a star.', 'Never have I ever broken something and blamed someone else.', 'Never have I ever eaten dessert before dinner.', 'Never have I ever laughed at the wrong moment.'];
+module.exports = { name: 'neverhaveiever', alias: ['nhie', 'neverever'], category: 'FUN',
+  run: async ({ reply }) => reply(card('NEVER HAVE I EVER', ['🙊 ' + L[Math.floor(Math.random() * L.length)]])) };

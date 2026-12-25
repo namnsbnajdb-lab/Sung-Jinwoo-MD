@@ -9,7 +9,7 @@ module.exports = {
   // defaults (can be changed with .setname / .setfooter / .setimage)
   botName: 'Sung Jinwoo MD',
   footer: '*©️ Sung Jinwoo MD*',
-  // menu media — plain public links (forced, no env read, like the old Gojo catbox pattern)
+  // menu media — plain public links (forced, no env read)
   MENU_VIDEO_URL: 'https://files.catbox.moe/yzwxas.mp4',
   MENU_AUDIO_URL: 'https://files.catbox.moe/wciclf.mp3',
   image: 'https://files.catbox.moe/a7xhb5.png'

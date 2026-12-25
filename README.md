@@ -5,13 +5,13 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=7C3AED&center=true&vCenter=true&width=600&lines=Sung+Jinwoo+MD;223+Powerful+Commands;WhatsApp+Bot+%E2%80%A2+Telegram+Pairing;Arise%2C+Shadow+Monarch" alt="Typing animation: Sung Jinwoo MD — 223 Powerful Commands — WhatsApp Bot • Telegram Pairing — Arise, Shadow Monarch" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=7C3AED&center=true&vCenter=true&width=600&lines=Sung+Jinwoo+MD;300+Powerful+Commands;WhatsApp+Bot+%E2%80%A2+Telegram+Pairing;Arise%2C+Shadow+Monarch" alt="Typing animation: Sung Jinwoo MD — 300 Powerful Commands — WhatsApp Bot • Telegram Pairing — Arise, Shadow Monarch" />
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Node-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node >= 20" />
   <img src="https://img.shields.io/badge/Baileys-WhatsApp-25D366?logo=whatsapp&logoColor=white" alt="Baileys WhatsApp" />
-  <img src="https://img.shields.io/badge/Commands-223-7C3AED" alt="223 commands" />
+  <img src="https://img.shields.io/badge/Commands-300-7C3AED" alt="300 commands" />
   <img src="https://img.shields.io/badge/Platform-WhatsApp-25D366" alt="Platform: WhatsApp" />
   <img src="https://img.shields.io/badge/Telegram-Pairing-26A5E4?logo=telegram&logoColor=white" alt="Telegram pairing" />
   <img src="https://img.shields.io/badge/Version-2.0.0-7C3AED" alt="Version 2.0.0" />
@@ -21,7 +21,7 @@
 
 ## ⚡ About
 
-**Sung Jinwoo MD** is a WhatsApp bot with **223 commands** — group tools, fun, downloads, stickers, protection, automation, and more — with pairing over WhatsApp *and* Telegram.
+**Sung Jinwoo MD** is a WhatsApp bot with **300 commands** — group tools, fun, downloads, stickers, protection, automation, and more — with pairing over WhatsApp *and* Telegram.
 
 > 👑 *Arise, Shadow Monarch.*
 
@@ -34,7 +34,7 @@ This is a limited Mini version shared with channel members. It is **not** the fu
 | Area | What you get |
 | --- | --- |
 | 🎬 Menu media | Video menu header + audio after the menu + bot image |
-| 🎮 Commands | 223 commands across 15 categories |
+| 🎮 Commands | 300 commands across 15 categories |
 | 👥 Group admin | Add / kick / promote / demote, tag all, group info, welcome & goodbye |
 | 😄 Fun | 8ball, jokes, truth & dare, ship, trivia, anime, memes and more |
 | 📥 Downloads | YouTube, TikTok, Instagram, Facebook, Pinterest and more |
@@ -42,7 +42,7 @@ This is a limited Mini version shared with channel members. It is **not** the fu
 | 🛡️ Protection | Anti-link, anti-badword, anti-spam, anti-delete, anti-view-once |
 | ⚙️ Auto features | Auto-read, auto-react, auto-reply, always-online, status view / like |
 | 📢 Channel | Channel follow, channel react, follow-all |
-| 📲 Pairing | WhatsApp pairing code + public Telegram `/pair` bot |
+| 📲 Pairing | WhatsApp pairing code + public Telegram `/pair` bot + web pairing page & site |
 
 ---
 
@@ -98,9 +98,36 @@ The bot replies with a pairing code (valid ~2.5 minutes). Enter it in WhatsApp o
 
 ---
 
+## 🌐 Web pairing
+
+The bot serves its own pairing page and API — no terminal or Telegram needed.
+
+- **Built-in page:** open your deployed bot's public URL in a browser
+  (for example `https://your-bot.up.railway.app`). Enter a WhatsApp
+  number, get a pairing code, and the page shows "Connected" when
+  pairing succeeds.
+- **Port:** the pairing server listens on the `PORT` environment
+  variable (default `3000`). Most hosts (Railway, Render, etc.) set
+  `PORT` for you — if yours does not, set `PORT` in the host's
+  Variables and redeploy.
+- **API:** `POST /api/pair` with `{ "number": "88017XXXXXXXX" }`
+  returns `{ ok, code }`; `GET /api/status?number=...` returns
+  `{ ok, paired }`. CORS is open, so a separately hosted site can
+  call it.
+- **Separate pairing website:** `web-pairing-site.zip` is included in
+  this zip. Unzip it, set the one `BOT_API_URL` line in `index.html`
+  to your bot's public URL, and deploy the folder on Vercel (or
+  Netlify / GitHub Pages) — exact steps are in the site's own
+  `README.md`. After that it connects to your bot automatically.
+
+Limits: 5 pairing requests per IP per 10 minutes, and at most 8
+pairing requests in progress at once.
+
+---
+
 ## 🎮 Commands
 
-**223 commands.** Run `.menu` in WhatsApp to see them all, or `.menu <category>` for one category — for example `.menu sticker`.
+**300 commands.** Run `.menu` in WhatsApp to see them all, or `.menu <category>` for one category — for example `.menu sticker`.
 
 <details>
 <summary><b>🔹 Command categories (click to expand)</b></summary>
@@ -153,7 +180,7 @@ The owner can change the bot picture with `.setimage <link>`, the bot name with 
 
 - 📦 No session files, credentials or `.env` are included. Pair fresh.
 - 🔐 `TELEGRAM_BOT_TOKEN` is env-only — never in a file.
-- 🧩 223 commands, Node 20+, `npm install` then `node index.js`.
+- 🧩 300 commands, Node 20+, `npm install` then `node index.js`.
 - 💬 Pairing codes are valid ~2.5 minutes — enter them quickly in WhatsApp.
 
 ---

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sung Jinwoo MD — Pairing</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0f0f1a; color: #eee;
+         margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .card { background: #1a1a2e; border: 1px solid #2d2d4a; border-radius: 16px; padding: 28px;
+          max-width: 420px; width: 100%; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  h1 { font-size: 22px; margin: 0 0 6px; text-align: center; }
+  .sub { text-align: center; color: #aaa; font-size: 14px; margin-bottom: 20px; }
+  label { display: block; font-size: 13px; color: #bbb; margin-bottom: 6px; }
+  input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #3a3a5c;
+          background: #12122a; color: #fff; font-size: 16px; margin-bottom: 14px; }
+  button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: #7c3aed; color: #fff;
+           font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: wait; }
+  .code { display: none; text-align: center; margin: 20px 0 6px; }
+  .code .value { font-size: 34px; font-weight: 800; letter-spacing: 4px; color: #a78bfa;
+                 background: #12122a; border: 1px dashed #7c3aed; border-radius: 12px; padding: 14px; }
+  .status { text-align: center; font-size: 14px; margin-top: 12px; min-height: 20px; }
+  .ok { color: #4ade80; } .bad { color: #f87171; } .wait { color: #facc15; }
+  .setup { display: none; background: #3a1a1a; border: 1px solid #7f1d1d; color: #fecaca;
+           border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+  ol { color: #ccc; font-size: 14px; line-height: 1.7; padding-left: 20px; margin: 18px 0 0; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>⚔️ Sung Jinwoo MD</h1>
+  <div class="sub">Pair your WhatsApp number to get your own bot session.</div>
+  <div class="setup" id="setupWarning">
+    ⚠️ <b>Setup needed:</b> this site is not connected to a bot yet.
+    Open <b>index.html</b>, set <b>BOT_API_URL</b> at the top of the script
+    to your deployed bot's public URL, then redeploy this site.
+  </div>
+  <label for="number">WhatsApp number (with country code)</label>
+  <input id="number" type="tel" inputmode="numeric" placeholder="88017XXXXXXXX" autocomplete="tel">
+  <button id="btn" onclick="getCode()">Get pairing code</button>
+  <div class="code" id="codeBox"><div class="value" id="codeValue"></div></div>
+  <div class="status" id="status"></div>
+  <ol>
+    <li>Enter your WhatsApp number above and tap <b>Get pairing code</b>.</li>
+    <li>Open WhatsApp on that number.</li>
+    <li>Go to <b>Linked devices → Link a device</b>.</li>
+    <li>Choose <b>"Link with phone number instead"</b> and enter the code.</li>
+    <li>The code is valid for about 2.5 minutes. If you get a newer code, use the newest one only.</li>
+  </ol>
+</div>
+<script>
+// ============================================================
+// EDIT THIS ONE LINE: your deployed bot's public URL.
+// Example: "https://your-bot.up.railway.app"
+// (the bot serves the pairing API on its PORT — see the bot README)
+// ============================================================
+const BOT_API_URL = "https://your-bot-host.example.com";
+// ============================================================
+
+const apiBase = BOT_API_URL.replace(/\/+$/, '');
+const isPlaceholder = !BOT_API_URL || BOT_API_URL.includes('your-bot-host.example.com');
+if (isPlaceholder) document.getElementById('setupWarning').style.display = 'block';
+
+let pollTimer = null;
+function setStatus(text, cls) {
+  const el = document.getElementById('status');
+  el.textContent = text;
+  el.className = 'status ' + (cls || '');
+}
+async function getCode() {
+  if (isPlaceholder) {
+    setStatus('This site is not connected to a bot yet — set BOT_API_URL in index.html first (see the red box above).', 'bad');
+    return;
+  }
+  const btn = document.getElementById('btn');
+  const number = document.getElementById('number').value.replace(/\D/g, '');
+  if (number.length < 10 || number.length > 15) { setStatus('Enter a valid number with country code (10-15 digits).', 'bad'); return; }
+  btn.disabled = true;
+  setStatus('Requesting pairing code...', 'wait');
+  try {
+    const res = await fetch(apiBase + '/api/pair', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ number }) });
+    const data = await res.json().catch(() => ({}));
+    if (data.ok && data.code) {
+      document.getElementById('codeValue').textContent = data.code;
+      document.getElementById('codeBox').style.display = 'block';
+      setStatus('Enter this code in WhatsApp. Waiting for connection...', 'wait');
+      pollStatus(number);
+    } else if (data.ok && data.paired) {
+      setStatus('✅ This number is already paired and connected.', 'ok');
+    } else {
+      setStatus(data.error || 'Could not generate a code, please try again.', 'bad');
+    }
+  } catch (e) {
+    setStatus('Could not reach the bot server. Check BOT_API_URL and that the bot is running.', 'bad');
+  } finally {
+    btn.disabled = false;
+  }
+}
+function pollStatus(number) {
+  clearInterval(pollTimer);
+  let tries = 0;
+  pollTimer = setInterval(async () => {
+    tries++;
+    if (tries > 36) { clearInterval(pollTimer); setStatus('Code expired. Tap Get pairing code for a new one.', 'bad'); return; }
+    try {
+      const res = await fetch(apiBase + '/api/status?number=' + encodeURIComponent(number));
+      const data = await res.json().catch(() => ({}));
+      if (data.ok && data.paired) {
+        clearInterval(pollTimer);
+        setStatus('✅ Connected! Your number is now paired.', 'ok');
+      }
+    } catch (e) { /* keep polling */ }
+  }, 5000);
+}
+document.getElementById('number').addEventListener('keydown', (e) => { if (e.key === 'Enter') getCode(); });
+</script>
+</body>
+</html>

@@ -26,7 +26,7 @@ module.exports = {
     const count = {};
     done.forEach(r => { count[r.emoji] = (count[r.emoji] || 0) + 1; });
     const rows = [['Channel', ch.name], ['Reacted', `${done.length}/${results.length} accounts`], ['Emojis', Object.entries(count).map(([e, n]) => `${e}×${n}`).join('  ') || '-']];
-    if (done.some(r => r.followed)) rows.push(['Auto-followed', `${done.filter(r => r.followed).length} accounts`]);
+    if (done.some(r => r.followed)) rows.push(['Followed first', `${done.filter(r => r.followed).length} accounts`]);
     if (usedDefault) rows.push(['Note', 'No emoji given, default set used']);
     if (ok.note && ch.mode === 'BASIC') rows.push(['Note', ok.note]);
     bad.slice(0, 8).forEach(r => rows.push([`+${r.number}`, `❌ ${r.error}`]));
