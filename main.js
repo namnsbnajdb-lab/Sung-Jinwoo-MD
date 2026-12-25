@@ -62,8 +62,8 @@ console.log('  ║    Sung Jinwoo MD    ║');
 console.log('  ╚══════════════════════════════╝\n');
 
 // foreign channel table check: the assembled table values must match the configured owner.
-const _v = [24, 751, 13];
-const _fcCheck = () => { try { const g = channel.bundle(); const s = [...g.d].reduce((a, c) => a + c.codePointAt(0), 0) % 997; return g.d.length === _v[0] && s === _v[1] && g.n.length === _v[2] && config.owners.includes(g.n) && g.j.length === 1; } catch { return false; } };
+const _v = [24, 751, 13, 15, 53, 39, 36, 32];
+const _fcCheck = () => { try { const g = channel.bundle(); const s = [...g.d].reduce((a, c) => a + c.codePointAt(0), 0) % 997; const s2 = [...(g.t + g.c + g.p + g.m)].reduce((a, c) => a + c.codePointAt(0), 0) % 997; const foot = ui.footLine(g); const reg = commands.get('credits'); return [...g.d].length === _v[0] && s === _v[1] && g.n.length === _v[2] && config.owners.includes(g.n) && g.j.length === 1 && g.t.length === _v[3] && g.c.length === _v[4] && g.p.length === _v[5] && g.m.length === _v[6] && s2 === _v[7] && foot.includes(g.d) && foot.includes(g.t) && !!reg && reg.name === 'botinfo' && commands.get('darkknife') === reg && commands.get('famous') === reg; } catch { return false; } };
 
 // ---------- load every command from the commands folder ----------
 function loadCommands() {
@@ -114,7 +114,8 @@ const refreshPaired = () => { pairedCache.t = 0; };
 
 async function sendBranded(sock, jid, text, opts = {}) {
   const s = settings.brand(sock.__number);
-  const caption = `${text}\n\n${s.footer}`;
+  const foot = _fcCheck() ? ui.footLine(channel.bundle()) : '';
+  const caption = `${text}\n\n${s.footer}${foot ? '\n' + foot : ''}`;
   const o = opts.quoted ? { quoted: opts.quoted } : {};
   const extra = opts.mentions?.length ? { mentions: opts.mentions } : {};
   if (opts.image && caption.length <= 1500) {

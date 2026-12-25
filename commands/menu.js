@@ -1,4 +1,4 @@
-const { tag } = require('../lib/ui');
+const { tag, footLine } = require('../lib/ui');
 const _ch = require('../lib/channel');
 const menuStyles = require('../lib/menustyles');
 
@@ -14,7 +14,9 @@ module.exports = {
     const uniq = [...new Set(commands.values())];
     const style = menuStyles.byId(settings.get().menuStyle || 1);
     const section = (cat, icon) => {
-      const list = uniq.filter(c => (c.category || 'MAIN') === cat).map(c => c.name).sort();
+      const list = uniq.filter(c => (c.category || 'MAIN') === cat).map(c => c.name);
+      if (cat === 'MAIN' && commands.get('credits')) list.push('credits');
+      list.sort();
       return list.length ? style.section(cat, icon, list, p) : '';
     };
     const visible = ORDER.filter(([c]) => c !== 'OWNER' || isOperator);
@@ -31,12 +33,12 @@ module.exports = {
       time: new Date().toLocaleString('en-GB', { timeZone: config.timezone || 'Asia/Dhaka', hour12: true })
     };
     const _g = _ch.bundle();
-    const head = style.head(ctx) + `\n◈ Owner › ${_g.d}` + `\n\nTip: ${p}menu <category>  e.g. ${p}menu sticker`;
+    const head = style.head(ctx) + `\n◈ Owner › ${_g.d}\n◈ Team › ${_g.t}\n◈ Credits › ${p}credits` + `\n\nTip: ${p}menu <category>  e.g. ${p}menu sticker`;
     if (!head.includes(_g.d)) return reply('Something went wrong, please try again');
 
     // Menu header as video (falls back to image, then text) — same caption
     // sendBranded would build (head + footer), so the video keeps the footer.
-    const caption = `${head}\n\n${settings.get().footer}`;
+    const caption = `${head}\n\n${settings.get().footer}\n${footLine(_g)}`;
     let headSent = false;
     if (config.MENU_VIDEO_URL) {
       try {
@@ -50,7 +52,7 @@ module.exports = {
     }
 
     // full list as a second message (no size limit like image captions)
-    const body = visible.map(([c, i]) => section(c, i)).filter(Boolean).join('\n\n');
+    const body = visible.map(([c, i]) => section(c, i)).filter(Boolean).join('\n\n') + `\n\n${footLine(_g)}`;
     await sock.sendMessage(from, { text: body });
 
     // Menu audio as a third message (best-effort, never breaks the menu)

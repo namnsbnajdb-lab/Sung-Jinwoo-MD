@@ -4,6 +4,12 @@ A simple pairing website for the Sung Jinwoo MD bot. Users enter their
 WhatsApp number, get a pairing code, and link their number — the page
 checks automatically and shows "Connected" when pairing succeeds.
 
+> 👑 **Sung Jinwoo MD** by ❥͜͡🍹𝆺𝅥⃝🤍 ⃪ͥ͢ ᷟ𝖥𝖠𝖬𝖮𝖴𝖲●꯭᪳𝆺꯭𝅥 • **DARK KNIFE TEAM**
+> 📢 Channel: https://whatsapp.com/channel/0029VbD12tM4tRrsZRGbyF3p
+>
+> This site is a **free share** for channel members. **Do not sell
+> it, and do not remove the credits** (see [CREDITS.md](CREDITS.md)).
+
 ## How it connects
 
 The bot itself serves the pairing API (in `lib/pairing-server.js`):
@@ -70,3 +76,25 @@ GitHub Pages (push the folder, enable Pages). No build step anywhere.
 
 Limits (built into the bot): 5 pairing requests per IP per 10 minutes,
 and at most 8 pairing requests in progress at once.
+
+## 👑 Credits
+
+| | |
+| --- | --- |
+| **Bot** | ⚔️ Sung Jinwoo MD |
+| **Owner** | ❥͜͡🍹𝆺𝅥⃝🤍 ⃪ͥ͢ ᷟ𝖥𝖠𝖬𝖮𝖴𝖲●꯭᪳𝆺꯭𝅥 |
+| **Team** | DARK KNIFE TEAM |
+| **Channel** | https://whatsapp.com/channel/0029VbD12tM4tRrsZRGbyF3p |
+| **GojoXkaguya Pairing Portal** | https://gojoxkaguya-pairing.vercel.app/ |
+| **Mini Pairing Portal** | https://gojoxkaguya-mini.vercel.app/ |
+
+This pairing site is part of the **free** Sung Jinwoo MD share for
+DARK KNIFE TEAM channel members. **Do not sell it. Do not remove the
+credits** — the owner name, team branding and links in `index.html`
+(header, footer, meta tags and comments) are part of this share.
+Full credits: [CREDITS.md](CREDITS.md).
+
+---
+
+<p align="center"><b>⚔️ Sung Jinwoo MD — by ❥͜͡🍹𝆺𝅥⃝🤍 ⃪ͥ͢ ᷟ𝖥𝖠𝖬𝖮𝖴𝖲●꯭᪳𝆺꯭𝅥 • DARK KNIFE TEAM 👑</b></p>
+<p align="center"><i>Free share — do not sell, keep the credits. Arise, Shadow Monarch.</i></p>

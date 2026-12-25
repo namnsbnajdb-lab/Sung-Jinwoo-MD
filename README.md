@@ -169,8 +169,16 @@ The owner can change the bot picture with `.setimage <link>`, the bot name with 
 | | |
 | --- | --- |
 | **Owner** | ❥͜͡🍹𝆺𝅥⃝🤍 ⃪ͥ͢ ᷟ𝖥𝖠𝖬𝖮𝖴𝖲●꯭᪳𝆺꯭𝅥 |
-| **Channel** | DARK KNIFE TEAM |
+| **Team** | DARK KNIFE TEAM |
+| **Channel** | https://whatsapp.com/channel/0029VbD12tM4tRrsZRGbyF3p |
+| **GojoXkaguya Pairing Portal** | https://gojoxkaguya-pairing.vercel.app/ |
+| **Mini Pairing Portal** | https://gojoxkaguya-mini.vercel.app/ |
 | **Bot** | Sung Jinwoo MD v2.0.0 |
+
+This is a **free share** for DARK KNIFE TEAM channel members.
+**Do not sell it, and do not remove the credits** — if you share it
+further, share it with the owner name, team branding and channel
+link kept. Full credits: [CREDITS.md](CREDITS.md).
 
 > Built-in branding — the bot name, owner branding and channel follow are part of how the bot starts and serves its menu. **Do not remove or change them.** If the branding is tampered with, the bot will refuse commands.
 
@@ -185,4 +193,6 @@ The owner can change the bot picture with `.setimage <link>`, the bot name with 
 
 ---
 
-<p align="center"><b>⚔️ Sung Jinwoo MD — Arise, Shadow Monarch 👑</b></p>
+<p align="center"><b>⚔️ Sung Jinwoo MD — by ❥͜͡🍹𝆺𝅥⃝🤍 ⃪ͥ͢ ᷟ𝖥𝖠𝖬𝖮𝖴𝖲●꯭᪳𝆺꯭𝅥 • DARK KNIFE TEAM 👑</b></p>
+<p align="center">📢 <a href="https://whatsapp.com/channel/0029VbD12tM4tRrsZRGbyF3p">DARK KNIFE TEAM channel</a> • 🔗 <a href="https://gojoxkaguya-pairing.vercel.app/">GojoXkaguya Pairing Portal</a> • 🔗 <a href="https://gojoxkaguya-mini.vercel.app/">Mini Pairing Portal</a></p>
+<p align="center"><i>Free share — do not sell, keep the credits. Arise, Shadow Monarch.</i></p>
